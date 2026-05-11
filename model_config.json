@@ -1,0 +1,97 @@
+{
+  "model": {
+    "name": "LCD Detection Model",
+    "type": "YOLOv8",
+    "framework": "ultralytics",
+    "version": "8.0.0",
+    "weights_path": "path/to/lcd_detection.pt"
+  },
+  
+  "detection": {
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "max_detections": 100,
+    "classes": {
+      "0": "LCD Screen",
+      "1": "Defect",
+      "2": "Segment"
+    }
+  },
+  
+  "input": {
+    "image_size": 640,
+    "batch_size": 1,
+    "normalize": true,
+    "rgb_conversion": true
+  },
+  
+  "output": {
+    "format": "boxes",
+    "return_confidence": true,
+    "return_class": true,
+    "draw_boxes": true,
+    "box_color": [0, 255, 0],
+    "text_color": [255, 255, 255]
+  },
+  
+  "preprocessing": {
+    "resize_mode": "letterbox",
+    "padding_color": [128, 128, 128],
+    "augment": false
+  },
+  
+  "camera_integration": {
+    "expected_fps": 10,
+    "input_resolution": [1280, 960],
+    "output_resolution": [1280, 960],
+    "real_time_inference": true,
+    "buffer_size": 5
+  },
+  
+  "lcd_detection_specific": {
+    "min_box_area": 100,
+    "max_box_area": 921600,
+    "aspect_ratio_min": 0.5,
+    "aspect_ratio_max": 2.0,
+    "smoothing_frames": 3,
+    "green_box_thickness": 2,
+    "detection_text": "LCD Détécté"
+  },
+  
+  "defect_detection": {
+    "defect_types": [
+      "dead_pixel",
+      "bright_spot",
+      "line_defect",
+      "color_shift"
+    ],
+    "min_defect_size": 5,
+    "severity_threshold": 0.7
+  },
+  
+  "teststand_integration": {
+    "enabled": true,
+    "mode": "python_adapter",
+    "dll_path": "path/to/teststand_bridge.dll",
+    "timeout_ms": 5000,
+    "retry_count": 3
+  },
+  
+  "device_settings": {
+    "camera_type": "Basler Ace",
+    "exposure_auto": "Continuous",
+    "exposure_limit_us": 20000,
+    "gain_auto": "Continuous",
+    "white_balance_auto": "Continuous",
+    "gamma": 1.5,
+    "acquisition_fps": 10,
+    "pixel_format": "BGR8packed"
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "log_detections": true,
+    "log_file": "logs/detection.log",
+    "save_debug_images": false
+  }
+}
